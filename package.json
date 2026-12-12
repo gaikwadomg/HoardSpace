@@ -1,0 +1,29 @@
+{
+  "name": "hoardspace-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "HoardSpace - Outdoor Hoarding Advertisement Management & Marketplace Platform",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace=backend run dev",
+    "dev:worker": "npm --workspace=backend run dev:worker",
+    "dev:frontend": "npm --workspace=frontend run dev",
+    "build": "npm --workspace=shared run build && npm --workspace=backend run build && npm --workspace=frontend run build",
+    "test": "npm --workspace=shared run test && npm --workspace=backend run test",
+    "prisma:generate": "npx prisma generate --schema=database/schema/schema.prisma",
+    "prisma:migrate": "npx prisma migrate deploy --schema=database/schema/schema.prisma",
+    "db:seed": "npx tsx database/seed/seed.ts"
+  },
+  "engines": {
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
+  },
+  "overrides": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  }
+}
